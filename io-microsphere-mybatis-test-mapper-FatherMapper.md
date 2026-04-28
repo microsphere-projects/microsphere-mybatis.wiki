@@ -16,8 +16,8 @@ public interface FatherMapper
 
 ## Version Information
 
-- **Introduced in:** `0.2.0-SNAPSHOT` (current)
-- **Current Project Version:** `0.2.0-SNAPSHOT`
+- **Introduced in:** `0.2.3-SNAPSHOT` (current)
+- **Current Project Version:** `0.2.3-SNAPSHOT`
 
 ## Version Compatibility
 

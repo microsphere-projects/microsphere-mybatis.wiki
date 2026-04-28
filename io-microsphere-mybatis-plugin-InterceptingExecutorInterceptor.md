@@ -19,7 +19,7 @@ public class InterceptingExecutorInterceptor implements Interceptor
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.0-SNAPSHOT`
+- **Current Project Version:** `0.2.3-SNAPSHOT`
 
 ## Version Compatibility
 
