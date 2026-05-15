@@ -59,7 +59,6 @@ import io.microsphere.mybatis.test.junit.jupiter.resolver.AbstractComponentResol
 
 | Method | Description |
 |--------|-------------|
-| `supportsParameter` |  |
 | `supportsField` |  |
 | `resolve` |  |
 | `getComponentType` |  |
