@@ -1,17 +1,17 @@
-# LoggingExecutor
+# AbstractComponentResolver
 
-**Type:** `Class` | **Module:** `microsphere-mybatis-test` | **Package:** `io.microsphere.mybatis.test.executor` | **Since:** `1.0.0`
+**Type:** `Class` | **Module:** `microsphere-mybatis-test` | **Package:** `io.microsphere.mybatis.test.junit.jupiter.resolver` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-mybatis-test/src/main/java/io/microsphere/mybatis/test/executor/LoggingExecutor.java`](https://github.com/microsphere-projects/microsphere-mybatis/blob/main/microsphere-mybatis-test/src/main/java/io/microsphere/mybatis/test/executor/LoggingExecutor.java)
+> **Source:** [`microsphere-mybatis-test/src/main/java/io/microsphere/mybatis/test/junit/jupiter/resolver/AbstractComponentResolver.java`](https://github.com/microsphere-projects/microsphere-mybatis/blob/main/microsphere-mybatis-test/src/main/java/io/microsphere/mybatis/test/junit/jupiter/resolver/AbstractComponentResolver.java)
 
 ## Overview
 
-Logging `Executor` with no-operation
+Abstract class of `ComponentResolver`
 
 ### Declaration
 
 ```java
-public class LoggingExecutor implements Executor
+public abstract class AbstractComponentResolver<T> implements ComponentResolver<T>
 ```
 
 **Author:** Mercy
@@ -19,7 +19,7 @@ public class LoggingExecutor implements Executor
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.4-SNAPSHOT`
+- **Current Project Version:** `0.2.5-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -50,7 +50,7 @@ Add the following dependency to your `pom.xml`:
 ### Import
 
 ```java
-import io.microsphere.mybatis.test.executor.LoggingExecutor;
+import io.microsphere.mybatis.test.junit.jupiter.resolver.AbstractComponentResolver;
 ```
 
 ## API Reference
@@ -59,25 +59,14 @@ import io.microsphere.mybatis.test.executor.LoggingExecutor;
 
 | Method | Description |
 |--------|-------------|
-| `update` |  |
-| `query` |  |
-| `query` |  |
-| `queryCursor` |  |
-| `flushStatements` |  |
-| `commit` |  |
-| `rollback` |  |
-| `createCacheKey` |  |
-| `isCached` |  |
-| `clearLocalCache` |  |
-| `deferLoad` |  |
-| `getTransaction` |  |
-| `close` |  |
-| `isClosed` |  |
-| `setExecutorWrapper` |  |
+| `supportsParameter` |  |
+| `supportsField` |  |
+| `resolve` |  |
+| `getComponentType` |  |
 
 ## See Also
 
-- `Executor`
+- `ComponentResolver`
 
 ---
 

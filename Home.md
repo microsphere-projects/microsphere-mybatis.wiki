@@ -4,7 +4,7 @@ Welcome to the **Microsphere MyBatis** wiki! This documentation is auto-generate
 
 ## Project Information
 
-- **Current Version:** `0.2.4-SNAPSHOT`
+- **Current Version:** `0.2.5-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-mybatis](https://github.com/microsphere-projects/microsphere-mybatis)
@@ -75,6 +75,7 @@ Welcome to the **Microsphere MyBatis** wiki! This documentation is auto-generate
 - 📦 [AbstractMapperTest](io-microsphere-mybatis-test-AbstractMapperTest) - Class - Since 1.0.0
 - 📦 [AbstractMyBatisTest](io-microsphere-mybatis-test-AbstractMyBatisTest) - Class - Since 1.0.0
 - 📦 [AbstractSqlSessionTest](io-microsphere-mybatis-test-AbstractSqlSessionTest) - Class - Since 1.0.0
+- 📦 [MyBatisTestUtils](io-microsphere-mybatis-test-MyBatisTestUtils) - Class - Since 1.0.0
 
 **`io.microsphere.mybatis.test.entity`**
 
@@ -82,15 +83,37 @@ Welcome to the **Microsphere MyBatis** wiki! This documentation is auto-generate
 - 📦 [Father](io-microsphere-mybatis-test-entity-Father) - Class
 - 📦 [User](io-microsphere-mybatis-test-entity-User) - Class - Since 1.0.0
 
-**`io.microsphere.mybatis.test.executor`**
+**`io.microsphere.mybatis.test.junit.jupiter`**
 
-- 📦 [LoggingExecutor](io-microsphere-mybatis-test-executor-LoggingExecutor) - Class - Since 1.0.0
+- 🏷️ [MyBatisRuntime](io-microsphere-mybatis-test-junit-jupiter-MyBatisRuntime) - Annotation - Since 1.0.0
+- 🏷️ [MyBatisTest](io-microsphere-mybatis-test-junit-jupiter-MyBatisTest) - Annotation - Since 1.0.0
+- 📦 [MyBatisTestExtension](io-microsphere-mybatis-test-junit-jupiter-MyBatisTestExtension) - Class - Since 1.0.0
+
+**`io.microsphere.mybatis.test.junit.jupiter.resolver`**
+
+- 📦 [AbstractComponentResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-AbstractComponentResolver) - Class - Since 1.0.0
+- 🔌 [ComponentResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-ComponentResolver) - Interface - Since 1.0.0
+- 📦 [ConfigurationResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-ConfigurationResolver) - Class - Since 1.0.0
+- 📦 [ConnectionResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-ConnectionResolver) - Class - Since 1.0.0
+- 📦 [DataSourceResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-DataSourceResolver) - Class - Since 1.0.0
+- 📦 [EnvironmentResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-EnvironmentResolver) - Class - Since 1.0.0
+- 📦 [ExecutorResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-ExecutorResolver) - Class - Since 1.0.0
+- 📦 [PropertiesResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-PropertiesResolver) - Class - Since 1.0.0
+- 📦 [SqlSessionFactoryResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-SqlSessionFactoryResolver) - Class - Since 1.0.0
+- 📦 [SqlSessionResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-SqlSessionResolver) - Class - Since 1.0.0
+- 📦 [TransactionResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-TransactionResolver) - Class - Since 1.0.0
 
 **`io.microsphere.mybatis.test.mapper`**
 
 - 🔌 [ChildMapper](io-microsphere-mybatis-test-mapper-ChildMapper) - Interface
 - 🔌 [FatherMapper](io-microsphere-mybatis-test-mapper-FatherMapper) - Interface
 - 🔌 [UserMapper](io-microsphere-mybatis-test-mapper-UserMapper) - Interface - Since 1.0.0
+
+### microsphere-mybatis-utils
+
+**`io.microsphere.mybatis.util`**
+
+- 📦 [MyBatisUtils](io-microsphere-mybatis-util-MyBatisUtils) - Class - Since 1.0.0
 
 ## Quick Links
 

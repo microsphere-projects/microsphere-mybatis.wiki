@@ -19,7 +19,7 @@ public abstract class AbstractMyBatisTest
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.4-SNAPSHOT`
+- **Current Project Version:** `0.2.5-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -59,14 +59,6 @@ import io.microsphere.mybatis.test.AbstractMyBatisTest;
 
 | Method | Description |
 |--------|-------------|
-| `properties` |  |
-| `configuration` |  |
-| `dataSource` |  |
-| `buildSqlSessionFactory` |  |
-| `runCreateDatabaseScript` |  |
-| `runDestroyDatabaseScript` |  |
-| `runScript` |  |
-| `runScript` |  |
 | `init` |  |
 | `createUser` |  |
 | `destroy` |  |
