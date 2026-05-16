@@ -60,7 +60,7 @@ import io.microsphere.mybatis.test.AbstractExecutorTest;
 | Method | Description |
 |--------|-------------|
 | `testExecutor` |  |
-| `assertEexecutor` |  |
+| `assertExecutor` |  |
 
 ## See Also
 
