@@ -98,6 +98,7 @@ Welcome to the **Microsphere MyBatis** wiki! This documentation is auto-generate
 - 📦 [DataSourceResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-DataSourceResolver) - Class - Since 1.0.0
 - 📦 [EnvironmentResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-EnvironmentResolver) - Class - Since 1.0.0
 - 📦 [ExecutorResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-ExecutorResolver) - Class - Since 1.0.0
+- 📦 [MapperComponentResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-MapperComponentResolver) - Class - Since 1.0.0
 - 📦 [PropertiesResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-PropertiesResolver) - Class - Since 1.0.0
 - 📦 [SqlSessionFactoryResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-SqlSessionFactoryResolver) - Class - Since 1.0.0
 - 📦 [SqlSessionResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-SqlSessionResolver) - Class - Since 1.0.0

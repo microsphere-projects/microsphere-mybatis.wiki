@@ -64,7 +64,6 @@ import io.microsphere.mybatis.test.junit.jupiter.MyBatisTestExtension;
 | `postProcessTestInstance` |  |
 | `afterEach` |  |
 | `supportsParameter` |  |
-| `isComponentType` |  |
 
 ## See Also
 

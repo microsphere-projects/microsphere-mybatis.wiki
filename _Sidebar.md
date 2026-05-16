@@ -54,6 +54,7 @@
 - [ExecutorResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-ExecutorResolver)
 - [Father](io-microsphere-mybatis-test-entity-Father)
 - [FatherMapper](io-microsphere-mybatis-test-mapper-FatherMapper)
+- [MapperComponentResolver](io-microsphere-mybatis-test-junit-jupiter-resolver-MapperComponentResolver)
 - [MyBatisRuntime](io-microsphere-mybatis-test-junit-jupiter-MyBatisRuntime)
 - [MyBatisTest](io-microsphere-mybatis-test-junit-jupiter-MyBatisTest)
 - [MyBatisTestExtension](io-microsphere-mybatis-test-junit-jupiter-MyBatisTestExtension)
