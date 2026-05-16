@@ -16,8 +16,8 @@ public interface ChildMapper
 
 ## Version Information
 
-- **Introduced in:** `0.2.5-SNAPSHOT` (current)
-- **Current Project Version:** `0.2.5-SNAPSHOT`
+- **Introduced in:** `0.2.6-SNAPSHOT` (current)
+- **Current Project Version:** `0.2.6-SNAPSHOT`
 
 ## Version Compatibility
 
