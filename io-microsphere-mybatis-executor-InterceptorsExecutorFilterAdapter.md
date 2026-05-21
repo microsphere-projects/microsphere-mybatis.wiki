@@ -8,6 +8,18 @@
 
 `ExecutorFilter` Adapter based on the one or more `ExecutorInterceptor interceptors`
 
+### Example Usage
+<pre>`// Wrap one or more ExecutorInterceptors as a single ExecutorFilter
+  ExecutorInterceptor logging = new LoggingExecutorInterceptor();
+  InterceptorsExecutorFilterAdapter adapter =
+      new InterceptorsExecutorFilterAdapter(new ExecutorInterceptor[]{logging`);
+
+  // Use the adapter in an InterceptingExecutorInterceptor
+  InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{adapter});
+  configuration.addInterceptor(interceptor);
+}</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +42,20 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Wrap one or more ExecutorInterceptors as a single ExecutorFilter
+  ExecutorInterceptor logging = new LoggingExecutorInterceptor();
+  InterceptorsExecutorFilterAdapter adapter =
+      new InterceptorsExecutorFilterAdapter(new ExecutorInterceptor[]{logging});
+
+  // Use the adapter in an InterceptingExecutorInterceptor
+  InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{adapter});
+  configuration.addInterceptor(interceptor);
+```
 
 ## Usage
 

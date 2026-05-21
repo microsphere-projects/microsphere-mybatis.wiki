@@ -8,6 +8,15 @@
 
 The Auto-`Configuration` for MyBatis Spring Cloud
 
+### Example Usage
+<pre>`// Automatically applied by Spring Cloud when the dependency is on the classpath
+  // and microsphere.mybatis.enabled is true (default).
+  // Exposes MyBatis feature information via Spring Cloud Actuator HasFeatures.
+
+  // application.properties:
+  // microsphere.mybatis.enabled=true
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +39,32 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Automatically applied by Spring Cloud when the dependency is on the classpath
+  // and microsphere.mybatis.enabled is true (default).
+  // Exposes MyBatis feature information via Spring Cloud Actuator HasFeatures.
+
+  // application.properties:
+  // microsphere.mybatis.enabled=true
+```
+
+### Method Examples
+
+#### `mybatisFeatures`
+
+```java
+// When @ConditionalOnFeaturesEnabled is satisfied, the "myBatisFeatures" bean is
+  // automatically created and exposed to the Spring Cloud actuator feature endpoint.
+```
+
+```java
+// Accessed via the Spring Cloud actuator features endpoint at /actuator/features.
+  // Each present bean type is reported as a named feature:
+  //   "microsphere.mybatis.SqlSessionFactory" -> SqlSessionFactory.class
+```
 
 ## Usage
 
@@ -59,7 +94,24 @@ import io.microsphere.mybatis.spring.cloud.autoconfigure.MyBatisCloudAutoConfigu
 
 | Method | Description |
 |--------|-------------|
-| `mybatisFeatures` |  |
+| `mybatisFeatures` | Inner `Configuration` that registers the `HasFeatures` bean when |
+
+### Method Details
+
+#### `mybatisFeatures`
+
+```java
+public HasFeatures mybatisFeatures(ListableBeanFactory beanFactory)
+```
+
+Inner `Configuration` that registers the `HasFeatures` bean when
+Spring Cloud features reporting is enabled.
+
+### Example Usage
+<pre>`// When @ConditionalOnFeaturesEnabled is satisfied, the "myBatisFeatures" bean is
+  // automatically created and exposed to the Spring Cloud actuator feature endpoint.
+`</pre>
+/
 
 ## See Also
 

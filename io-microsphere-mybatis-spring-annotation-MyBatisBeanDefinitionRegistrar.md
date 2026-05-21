@@ -8,6 +8,12 @@
 
 `ImportBeanDefinitionRegistrar` class for `EnableMyBatis`
 
+### Example Usage
+<pre>{@code
+  // This registrar is triggered automatically when @EnableMyBatis is present.
+  // It registers SqlSessionFactory, SqlSessionTemplate, and optionally
+  // InterceptingExecutorInterceptor bean definitions.
+
 ### Declaration
 
 ```java
@@ -30,6 +36,21 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// This registrar is triggered automatically when @EnableMyBatis is present.
+  // It registers SqlSessionFactory, SqlSessionTemplate, and optionally
+  // InterceptingExecutorInterceptor bean definitions.
+
+  @EnableMyBatis
+  @Configuration
+  public class AppConfig {
+      // SqlSessionFactory  bean name: "sqlSessionFactory"
+      // SqlSessionTemplate bean name: "sqlSessionTemplate"
+  }
+```
 
 ## Usage
 

@@ -8,6 +8,10 @@
 
 The utilities class of `Plugin`
 
+### Example Usage
+<pre>{@code
+  // Get the signature map from an @Intercepts-annotated interceptor
+
 ### Declaration
 
 ```java
@@ -30,6 +34,23 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Get the signature map from an @Intercepts-annotated interceptor
+  @Intercepts(@Signature(type = Executor.class, method = "update",
+      args = {MappedStatement.class, Object.class}))
+  class MyInterceptor implements Interceptor { ... }
+
+  Map<Class<?>, Set<Method>> signatureMap = Plugins.getSignatureMap(new MyInterceptor());
+  // signatureMap contains Executor.class -> {update method}
+
+  // Retrieve the Plugin from a wrapped proxy
+  Executor executor = new SimpleExecutor(configuration, transaction);
+  Object proxy = Plugin.wrap(executor, new MyInterceptor());
+  Plugin plugin = Plugins.getPlugin(proxy); // non-null Plugin instance
+```
 
 ## Usage
 

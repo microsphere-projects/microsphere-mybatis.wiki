@@ -9,6 +9,9 @@
 The annotation for mybatis core modules' configuration properties, which cannot be used at the same time with the
 `EnableMyBatis#configLocation()`.
 
+### Example Usage
+<pre>{@code
+
 ### Declaration
 
 ```java
@@ -31,6 +34,21 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+@MyBatisConfiguration(
+      cacheEnabled = true,
+      lazyLoadingEnabled = true,
+      mapUnderscoreToCamelCase = true,
+      defaultExecutorType = ExecutorType.REUSE
+  )
+  @EnableMyBatis
+  @Configuration
+  public class AppConfig {
+  }
+```
 
 ## Usage
 

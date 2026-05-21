@@ -8,6 +8,18 @@
 
 Delegating `Executor`
 
+### Example Usage
+<pre>`// Wrap a real executor with filters and make it part of the plugin chain
+  Executor delegate = configuration.newExecutor(transaction);
+  ExecutorFilter filter = new LoggingExecutorFilter();
+  InterceptingExecutor interceptingExecutor =
+      new InterceptingExecutor(delegate, null, filter);
+
+  // All Executor calls are now routed through the filter chain
+  List users = interceptingExecutor.query(ms, param, RowBounds.DEFAULT,
+      Executor.NO_RESULT_HANDLER);
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +42,20 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Wrap a real executor with filters and make it part of the plugin chain
+  Executor delegate = configuration.newExecutor(transaction);
+  ExecutorFilter filter = new LoggingExecutorFilter();
+  InterceptingExecutor interceptingExecutor =
+      new InterceptingExecutor(delegate, null, filter);
+
+  // All Executor calls are now routed through the filter chain
+  List<User> users = interceptingExecutor.query(ms, param, RowBounds.DEFAULT,
+      Executor.NO_RESULT_HANDLER);
+```
 
 ## Usage
 
@@ -59,24 +85,35 @@ import io.microsphere.mybatis.executor.InterceptingExecutor;
 
 | Method | Description |
 |--------|-------------|
-| `update` |  |
-| `query` |  |
-| `query` |  |
-| `queryCursor` |  |
-| `flushStatements` |  |
-| `commit` |  |
-| `rollback` |  |
-| `createCacheKey` |  |
-| `isCached` |  |
-| `clearLocalCache` |  |
-| `deferLoad` |  |
-| `getTransaction` |  |
-| `close` |  |
-| `isClosed` |  |
-| `setExecutorWrapper` |  |
-| `getDelegate` |  |
-| `getProperties` |  |
-| `getExecutorFilters` |  |
+| `getDelegate` | Construct an `InterceptingExecutor` that wraps the given delegate with the supplied filters. |
+| `getProperties` | Get the `Properties` associated with this executor. |
+| `getExecutorFilters` | Get the array of `ExecutorFilter` instances applied by this executor. |
+
+### Method Details
+
+#### `getDelegate`
+
+```java
+public Executor getDelegate()
+```
+
+Construct an `InterceptingExecutor` that wraps the given delegate with the supplied filters.
+
+#### `getProperties`
+
+```java
+public Properties getProperties()
+```
+
+Get the `Properties` associated with this executor.
+
+#### `getExecutorFilters`
+
+```java
+public ExecutorFilter[] getExecutorFilters()
+```
+
+Get the array of `ExecutorFilter` instances applied by this executor.
 
 ## See Also
 

@@ -8,6 +8,14 @@
 
 `ExecutorFilter` for Logging with debug level
 
+### Example Usage
+<pre>`// Register as a filter to log all Executor operations at debug level
+  ExecutorFilter loggingFilter = new LoggingExecutorFilter();
+  InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{loggingFilter`);
+  configuration.addInterceptor(interceptor);
+}</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +38,16 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Register as a filter to log all Executor operations at debug level
+  ExecutorFilter loggingFilter = new LoggingExecutorFilter();
+  InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{loggingFilter});
+  configuration.addInterceptor(interceptor);
+```
 
 ## Usage
 

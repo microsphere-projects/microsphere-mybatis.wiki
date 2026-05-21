@@ -8,6 +8,15 @@
 
 The constants class for MyBatis
 
+### Example Usage
+<pre>`// Check the fully-qualified property name used to enable/disable Microsphere MyBatis
+  String name = PropertyConstants.MICROSPHERE_MYBATIS_ENABLED_PROPERTY_NAME;
+  // "microsphere.mybatis.enabled"
+
+  // application.properties:
+  // microsphere.mybatis.enabled=true
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +39,17 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Check the fully-qualified property name used to enable/disable Microsphere MyBatis
+  String name = PropertyConstants.MICROSPHERE_MYBATIS_ENABLED_PROPERTY_NAME;
+  // "microsphere.mybatis.enabled"
+
+  // application.properties:
+  // microsphere.mybatis.enabled=true
+```
 
 ## Usage
 

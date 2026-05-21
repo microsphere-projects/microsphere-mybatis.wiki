@@ -8,6 +8,14 @@
 
 The Auto-`Configuration` for MyBatis
 
+### Example Usage
+<pre>{@code
+  // Automatically applied by Spring Boot when the dependency is on the classpath.
+  // To disable, set the following property in application.properties:
+  //   microsphere.mybatis.enabled=false
+
+  // To customise, declare ExecutorFilter or ExecutorInterceptor beans:
+
 ### Declaration
 
 ```java
@@ -30,6 +38,23 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Automatically applied by Spring Boot when the dependency is on the classpath.
+  // To disable, set the following property in application.properties:
+  //   microsphere.mybatis.enabled=false
+
+  // To customise, declare ExecutorFilter or ExecutorInterceptor beans:
+  @SpringBootApplication
+  public class Application {
+      @Bean
+      public LoggingExecutorFilter loggingExecutorFilter() {
+          return new LoggingExecutorFilter();
+      }
+  }
+```
 
 ## Usage
 

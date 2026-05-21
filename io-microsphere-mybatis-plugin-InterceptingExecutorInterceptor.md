@@ -8,6 +8,17 @@
 
 `Interceptor` class for `Executor` delegates to `ExecutorInterceptor` instances
 
+### Example Usage
+<pre>`// Create an interceptor with filters and interceptors
+  ExecutorFilter loggingFilter = new LoggingExecutorFilter();
+  ExecutorInterceptor loggingInterceptor = new LoggingExecutorInterceptor();
+  InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{loggingFilter`, loggingInterceptor);
+
+  // Register the interceptor as a MyBatis plugin
+  configuration.addInterceptor(interceptor);
+}</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +41,30 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Create an interceptor with filters and interceptors
+  ExecutorFilter loggingFilter = new LoggingExecutorFilter();
+  ExecutorInterceptor loggingInterceptor = new LoggingExecutorInterceptor();
+  InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{loggingFilter}, loggingInterceptor);
+
+  // Register the interceptor as a MyBatis plugin
+  configuration.addInterceptor(interceptor);
+```
+
+### Method Examples
+
+#### `plugin`
+
+```java
+InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{new LoggingExecutorFilter()});
+  configuration.addInterceptor(interceptor);
+  // MyBatis will call plugin(executor) automatically when opening a session
+```
 
 ## Usage
 
@@ -59,9 +94,45 @@ import io.microsphere.mybatis.plugin.InterceptingExecutorInterceptor;
 
 | Method | Description |
 |--------|-------------|
-| `intercept` |  |
-| `plugin` |  |
-| `setProperties` |  |
+| `intercept` | Constructor with `ExecutorFilter` array and optional `ExecutorInterceptor` instances. |
+| `plugin` | Wraps the target `Executor` in an `InterceptingExecutor` so that all registered |
+| `setProperties` | Stores the given `Properties` so they can later be made available to filters and |
+
+### Method Details
+
+#### `intercept`
+
+```java
+public Object intercept(Invocation invocation)
+```
+
+Constructor with `ExecutorFilter` array and optional `ExecutorInterceptor` instances.
+
+#### `plugin`
+
+```java
+public Object plugin(Object target)
+```
+
+Wraps the target `Executor` in an `InterceptingExecutor` so that all registered
+`ExecutorFilter` and `ExecutorInterceptor` instances are applied.  Non-`Executor`
+targets are returned unchanged.
+
+### Example Usage
+<pre>`InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{new LoggingExecutorFilter()`);
+  configuration.addInterceptor(interceptor);
+  // MyBatis will call plugin(executor) automatically when opening a session
+}</pre>
+
+#### `setProperties`
+
+```java
+public void setProperties(Properties properties)
+```
+
+Stores the given `Properties` so they can later be made available to filters and
+interceptors via `InterceptorContext#getProperties()`.
 
 ## See Also
 

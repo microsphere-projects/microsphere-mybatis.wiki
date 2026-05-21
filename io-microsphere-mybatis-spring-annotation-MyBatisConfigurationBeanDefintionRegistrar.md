@@ -8,6 +8,12 @@
 
 The `ImportBeanDefinitionRegistrar` class for `MyBatisConfiguration`
 
+### Example Usage
+<pre>{@code
+  // @MyBatisConfiguration triggers this registrar via
+  // @Import(MyBatisConfigurationBeanDefintionRegistrar.class).
+  // It registers a MyBatis `Configuration` bean named "configuration".
+
 ### Declaration
 
 ```java
@@ -30,6 +36,23 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// @MyBatisConfiguration triggers this registrar via
+  // @Import(MyBatisConfigurationBeanDefintionRegistrar.class).
+  // It registers a MyBatis {@link Configuration} bean named "configuration".
+
+  @MyBatisConfiguration(
+      cacheEnabled = true,
+      mapUnderscoreToCamelCase = true
+  )
+  @EnableMyBatis
+  @Configuration
+  public class AppConfig {
+  }
+```
 
 ## Usage
 

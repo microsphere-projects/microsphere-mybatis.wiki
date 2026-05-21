@@ -8,6 +8,25 @@
 
 The utility class of MyBatis.
 
+### Example Usage
+<pre>`// Load properties
+  Properties props = MyBatisUtils.loadProperties("META-INF/mybatis/mybatis.properties");
+
+  // Build a Configuration
+  Configuration configuration = MyBatisUtils.getConfiguration(
+      "META-INF/mybatis/config.xml", "default", props);
+
+  // Run a DDL/DML script
+  MyBatisUtils.runScript(MyBatisUtils.getDataSource(configuration),
+      "META-INF/mybatis/schema.sql");
+
+  // Execute logic inside an Executor
+  MyBatisUtils.doInExecutor(configuration, executor -> {
+      Transaction tx = executor.getTransaction();
+      // ... use executor
+  `);
+}</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +49,27 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Load properties
+  Properties props = MyBatisUtils.loadProperties("META-INF/mybatis/mybatis.properties");
+
+  // Build a Configuration
+  Configuration configuration = MyBatisUtils.getConfiguration(
+      "META-INF/mybatis/config.xml", "default", props);
+
+  // Run a DDL/DML script
+  MyBatisUtils.runScript(MyBatisUtils.getDataSource(configuration),
+      "META-INF/mybatis/schema.sql");
+
+  // Execute logic inside an Executor
+  MyBatisUtils.doInExecutor(configuration, executor -> {
+      Transaction tx = executor.getTransaction();
+      // ... use executor
+  });
+```
 
 ## Usage
 
@@ -67,15 +107,52 @@ import io.microsphere.mybatis.util.MyBatisUtils;
 | `getDataSource` | Get MyBatis DataSource from MyBatis Configuration |
 | `getDataSource` | Get MyBatis DataSource from MyBatis Environment |
 | `buildSqlSessionFactory` | Build MyBatis SqlSessionFactory |
-| `openSession` |  |
-| `getConnection` |  |
-| `newTransaction` |  |
-| `newExecutor` |  |
+| `openSession` | Open a new `SqlSession` from the given `Configuration`. |
+| `getConnection` | Get a `Connection` from the `SqlSession` opened for the given `Configuration`. |
+| `newTransaction` | Create a new `Transaction` for the given `Configuration` and `Connection`. |
+| `newExecutor` | Create a new `Executor` from the given `Configuration` and `Connection`. |
 | `runScript` | Run Script |
 | `runScript` | Run Script |
 | `doInExecutor` | Do In Executor |
 | `doInConnection` | Do In Connection |
 | `doInSqlSession` | Do In SqlSession |
+
+### Method Details
+
+#### `openSession`
+
+```java
+public static SqlSession openSession(Configuration configuration)
+```
+
+Open a new `SqlSession` from the given `Configuration`.
+
+#### `getConnection`
+
+```java
+public static Connection getConnection(Configuration configuration)
+```
+
+Get a `Connection` from the `SqlSession` opened for the given `Configuration`.
+
+
+**Note:** The returned connection is not automatically closed.
+
+#### `newTransaction`
+
+```java
+public static Transaction newTransaction(Configuration configuration, Connection connection)
+```
+
+Create a new `Transaction` for the given `Configuration` and `Connection`.
+
+#### `newExecutor`
+
+```java
+public static Executor newExecutor(Configuration configuration, Connection connection)
+```
+
+Create a new `Executor` from the given `Configuration` and `Connection`.
 
 ---
 

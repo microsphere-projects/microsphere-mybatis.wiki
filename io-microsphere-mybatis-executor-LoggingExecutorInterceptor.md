@@ -8,6 +8,14 @@
 
 `InterceptingExecutor` for Logging with debug level
 
+### Example Usage
+<pre>`// Register to log all Executor lifecycle callbacks at debug level
+  ExecutorInterceptor loggingInterceptor = new LoggingExecutorInterceptor();
+  InterceptingExecutorInterceptor plugin =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[0], loggingInterceptor);
+  configuration.addInterceptor(plugin);
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +38,16 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Register to log all Executor lifecycle callbacks at debug level
+  ExecutorInterceptor loggingInterceptor = new LoggingExecutorInterceptor();
+  InterceptingExecutorInterceptor plugin =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[0], loggingInterceptor);
+  configuration.addInterceptor(plugin);
+```
 
 ## Usage
 

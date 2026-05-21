@@ -8,6 +8,15 @@
 
 The utilities class for `Executor`
 
+### Example Usage
+<pre>`// Retrieve the real delegate executor from a CachingExecutor
+  Executor delegate = new SimpleExecutor(configuration, transaction);
+  CachingExecutor cachingExecutor = new CachingExecutor(delegate);
+
+  Executor retrieved = Executors.getDelegate(cachingExecutor);
+  // retrieved == delegate
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +39,28 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Retrieve the real delegate executor from a CachingExecutor
+  Executor delegate = new SimpleExecutor(configuration, transaction);
+  CachingExecutor cachingExecutor = new CachingExecutor(delegate);
+
+  Executor retrieved = Executors.getDelegate(cachingExecutor);
+  // retrieved == delegate
+```
+
+### Method Examples
+
+#### `getDelegate`
+
+```java
+Executor delegate = new SimpleExecutor(configuration, transaction);
+  CachingExecutor cachingExecutor = new CachingExecutor(delegate);
+  Executor retrieved = Executors.getDelegate(cachingExecutor);
+  // retrieved == delegate
+```
 
 ## Usage
 
@@ -59,7 +90,24 @@ import io.microsphere.mybatis.executor.Executors;
 
 | Method | Description |
 |--------|-------------|
-| `getDelegate` |  |
+| `getDelegate` | Get the delegate `Executor` from the specified `CachingExecutor`. |
+
+### Method Details
+
+#### `getDelegate`
+
+```java
+public static Executor getDelegate(CachingExecutor cachingExecutor)
+```
+
+Get the delegate `Executor` from the specified `CachingExecutor`.
+
+### Example Usage
+<pre>`Executor delegate = new SimpleExecutor(configuration, transaction);
+  CachingExecutor cachingExecutor = new CachingExecutor(delegate);
+  Executor retrieved = Executors.getDelegate(cachingExecutor);
+  // retrieved == delegate
+`</pre>
 
 ## See Also
 

@@ -9,6 +9,10 @@
 Enables Spring's annotation-driven MyBatis capability, similar to the offical
 MyBatis Spring Boot Starter
 
+### Example Usage
+<pre>{@code
+  // Minimal configuration – picks up the primary DataSource and Configuration beans
+
 ### Declaration
 
 ```java
@@ -31,6 +35,26 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Minimal configuration – picks up the primary DataSource and Configuration beans
+  @EnableMyBatis
+  @Configuration
+  public class AppConfig {
+  }
+
+  // Explicit XML config, mapper locations and executor type
+  @EnableMyBatis(
+      configLocation = "classpath:/mybatis/config.xml",
+      mapperLocations = {"classpath*:/mybatis/mapper/*.xml"},
+      executorType = ExecutorType.REUSE
+  )
+  @Configuration
+  public class MyBatisConfig {
+  }
+```
 
 ## Usage
 

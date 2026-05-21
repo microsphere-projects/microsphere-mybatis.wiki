@@ -19,6 +19,11 @@ The invocation handler of `Executor`, these methods will be filtered:
     - `Executor#getTransaction()`
     - `Executor#close(boolean)`
 
+
+### Example Usage
+<pre>{@code
+  public class MetricsExecutorFilter implements ExecutorFilter {
+
 ### Declaration
 
 ```java
@@ -41,6 +46,28 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+public class MetricsExecutorFilter implements ExecutorFilter {
+
+      @Override
+      public int update(MappedStatement ms, Object parameter, ExecutorFilterChain chain)
+              throws SQLException {
+          long start = System.currentTimeMillis();
+          int rows = chain.update(ms, parameter);
+          System.out.println("update took " + (System.currentTimeMillis() - start) + " ms");
+          return rows;
+      }
+  }
+
+  // Register via InterceptingExecutorInterceptor
+  ExecutorFilter filter = new MetricsExecutorFilter();
+  InterceptingExecutorInterceptor interceptor =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[]{filter});
+  configuration.addInterceptor(interceptor);
+```
 
 ## Usage
 

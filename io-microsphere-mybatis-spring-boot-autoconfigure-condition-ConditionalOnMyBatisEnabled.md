@@ -8,6 +8,11 @@
 
 The `ConditionalOnProperty @ConditionalOnProperty` variant for MyBatis : "microsphere.mybatis.enabled" .
 
+### Example Usage
+<pre>{@code
+  // Annotate a Spring Boot auto-configuration class to make it conditional on
+  // the "microsphere.mybatis.enabled" property (defaults to true when absent):
+
 ### Declaration
 
 ```java
@@ -30,6 +35,20 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Annotate a Spring Boot auto-configuration class to make it conditional on
+  // the "microsphere.mybatis.enabled" property (defaults to true when absent):
+
+  @ConditionalOnMyBatisEnabled
+  @Configuration
+  public class MyBatisRelatedAutoConfiguration {
+      // This configuration is activated by default, or when:
+      // microsphere.mybatis.enabled=true
+  }
+```
 
 ## Usage
 

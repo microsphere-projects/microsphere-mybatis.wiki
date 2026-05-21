@@ -19,6 +19,11 @@ The Interceptor of `Executor`, these methods will be intercepted:
     - `Executor#getTransaction()`
     - `Executor#close(boolean)`
 
+
+### Example Usage
+<pre>{@code
+  public class AuditExecutorInterceptor implements ExecutorInterceptor {
+
 ### Declaration
 
 ```java
@@ -41,6 +46,32 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+public class AuditExecutorInterceptor implements ExecutorInterceptor {
+
+      @Override
+      public void beforeUpdate(InterceptorContext<Executor> context,
+              MappedStatement ms, Object parameter) {
+          System.out.println("Before update: " + ms.getId());
+      }
+
+      @Override
+      public void afterUpdate(InterceptorContext<Executor> context,
+              MappedStatement ms, Object parameter,
+              Integer result, SQLException failure) {
+          System.out.println("After update, affected rows: " + result);
+      }
+  }
+
+  // Register via InterceptingExecutorInterceptor
+  ExecutorInterceptor interceptor = new AuditExecutorInterceptor();
+  InterceptingExecutorInterceptor plugin =
+      new InterceptingExecutorInterceptor(new ExecutorFilter[0], interceptor);
+  configuration.addInterceptor(plugin);
+```
 
 ## Usage
 

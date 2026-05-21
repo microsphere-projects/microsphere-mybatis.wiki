@@ -8,6 +8,23 @@
 
 The Context of `Interceptor`
 
+### Example Usage
+<pre>`// Create a context for the intercepted Executor
+  Properties properties = new Properties();
+  properties.setProperty("timeout", "30");
+  InterceptorContext context = new InterceptorContext<>(executor, properties);
+
+  // Record execution start time
+  context.setStartTime(System.currentTimeMillis());
+
+  // Store and retrieve custom attributes
+  context.setAttribute("sql", "SELECT 1");
+  String sql = context.getAttribute("sql"); // "SELECT 1"
+
+  // Elapsed time
+  long elapsed = System.currentTimeMillis() - context.getStartTime();
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +47,25 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Create a context for the intercepted Executor
+  Properties properties = new Properties();
+  properties.setProperty("timeout", "30");
+  InterceptorContext<Executor> context = new InterceptorContext<>(executor, properties);
+
+  // Record execution start time
+  context.setStartTime(System.currentTimeMillis());
+
+  // Store and retrieve custom attributes
+  context.setAttribute("sql", "SELECT 1");
+  String sql = context.getAttribute("sql"); // "SELECT 1"
+
+  // Elapsed time
+  long elapsed = System.currentTimeMillis() - context.getStartTime();
+```
 
 ## Usage
 
