@@ -4,7 +4,7 @@ Welcome to the **Microsphere MyBatis** wiki! This documentation is auto-generate
 
 ## Project Information
 
-- **Current Version:** `0.2.9-SNAPSHOT`
+- **Current Version:** `0.2.10-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-mybatis](https://github.com/microsphere-projects/microsphere-mybatis)
@@ -39,9 +39,13 @@ Welcome to the **Microsphere MyBatis** wiki! This documentation is auto-generate
 **`io.microsphere.mybatis.spring.annotation`**
 
 - 🏷️ [EnableMyBatis](io-microsphere-mybatis-spring-annotation-EnableMyBatis) - Annotation - Since 1.0.0
+- 🏷️ [EnableMyBatisExtension](io-microsphere-mybatis-spring-annotation-EnableMyBatisExtension) - Annotation - Since 1.0.0
 - 📦 [MyBatisBeanDefinitionRegistrar](io-microsphere-mybatis-spring-annotation-MyBatisBeanDefinitionRegistrar) - Class - Since 1.0.0
 - 🏷️ [MyBatisConfiguration](io-microsphere-mybatis-spring-annotation-MyBatisConfiguration) - Annotation - Since 1.0.0
 - 📦 [MyBatisConfigurationBeanDefintionRegistrar](io-microsphere-mybatis-spring-annotation-MyBatisConfigurationBeanDefintionRegistrar) - Class - Since 1.0.0
+- 📦 [MyBatisExtensionBeanDefinitionRegistrar](io-microsphere-mybatis-spring-annotation-MyBatisExtensionBeanDefinitionRegistrar) - Class - Since 1.0.0
+- 📦 [MyBatisImportBeanDefinitionRegistrar](io-microsphere-mybatis-spring-annotation-MyBatisImportBeanDefinitionRegistrar) - Class - Since 1.0.0
+- 📦 [SqlSessionFactoryBeanPostProcessor](io-microsphere-mybatis-spring-annotation-SqlSessionFactoryBeanPostProcessor) - Class - Since 1.0.0
 
 ### microsphere-mybatis-spring-boot
 

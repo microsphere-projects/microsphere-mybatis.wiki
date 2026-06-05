@@ -17,7 +17,7 @@ The `ImportBeanDefinitionRegistrar` class for `MyBatisConfiguration`
 ### Declaration
 
 ```java
-public class MyBatisConfigurationBeanDefintionRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar
+class MyBatisConfigurationBeanDefintionRegistrar extends MyBatisImportBeanDefinitionRegistrar<MyBatisConfiguration>
 ```
 
 **Author:** Mercy
@@ -25,7 +25,7 @@ public class MyBatisConfigurationBeanDefintionRegistrar extends BeanCapableImpor
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.9-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -75,14 +75,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.mybatis.spring.annotation.MyBatisConfigurationBeanDefintionRegistrar;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `registerBeanDefinitions` |  |
 
 ## See Also
 

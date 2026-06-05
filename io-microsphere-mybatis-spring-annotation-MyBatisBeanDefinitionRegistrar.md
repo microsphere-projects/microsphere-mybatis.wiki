@@ -11,13 +11,12 @@
 ### Example Usage
 <pre>{@code
   // This registrar is triggered automatically when @EnableMyBatis is present.
-  // It registers SqlSessionFactory, SqlSessionTemplate, and optionally
-  // InterceptingExecutorInterceptor bean definitions.
+  // It registers SqlSessionFactory, SqlSessionTemplate
 
 ### Declaration
 
 ```java
-public class MyBatisBeanDefinitionRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar
+public class MyBatisBeanDefinitionRegistrar extends MyBatisImportBeanDefinitionRegistrar<EnableMyBatis>
 ```
 
 **Author:** Mercy
@@ -25,7 +24,7 @@ public class MyBatisBeanDefinitionRegistrar extends BeanCapableImportCandidate i
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.9-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -41,8 +40,7 @@ This component is tested and compatible with the following Java versions:
 
 ```java
 // This registrar is triggered automatically when @EnableMyBatis is present.
-  // It registers SqlSessionFactory, SqlSessionTemplate, and optionally
-  // InterceptingExecutorInterceptor bean definitions.
+  // It registers SqlSessionFactory, SqlSessionTemplate
 
   @EnableMyBatis
   @Configuration
@@ -73,14 +71,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.mybatis.spring.annotation.MyBatisBeanDefinitionRegistrar;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `registerBeanDefinitions` |  |
 
 ## See Also
 
