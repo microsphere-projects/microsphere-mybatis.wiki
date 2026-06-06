@@ -28,6 +28,7 @@
 
 **mybatis-spring-boot**
 
+- [ConditionalOnMyBatisAvailable](io-microsphere-mybatis-spring-boot-autoconfigure-condition-ConditionalOnMyBatisAvailable)
 - [ConditionalOnMyBatisEnabled](io-microsphere-mybatis-spring-boot-autoconfigure-condition-ConditionalOnMyBatisEnabled)
 - [MyBatisAutoConfiguration](io-microsphere-mybatis-spring-boot-autoconfigure-MyBatisAutoConfiguration)
 

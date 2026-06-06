@@ -55,6 +55,7 @@ Welcome to the **Microsphere MyBatis** wiki! This documentation is auto-generate
 
 **`io.microsphere.mybatis.spring.boot.autoconfigure.condition`**
 
+- 🏷️ [ConditionalOnMyBatisAvailable](io-microsphere-mybatis-spring-boot-autoconfigure-condition-ConditionalOnMyBatisAvailable) - Annotation
 - 🏷️ [ConditionalOnMyBatisEnabled](io-microsphere-mybatis-spring-boot-autoconfigure-condition-ConditionalOnMyBatisEnabled) - Annotation - Since 1.0.0
 
 ### microsphere-mybatis-spring-cloud
