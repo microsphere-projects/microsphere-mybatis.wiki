@@ -11,7 +11,7 @@ Abstract `ImportBeanDefinitionRegistrar` for Microsphere MyBatis @Enable Annotat
 ### Declaration
 
 ```java
-abstract class MyBatisImportBeanDefinitionRegistrar<A extends Annotation> extends BeanCapableImportCandidate
+abstract class MyBatisImportBeanDefinitionRegistrar<A extends Annotation> extends AnnotatedBeanCapableImportBeanDefinitionRegistrar<A>
 ```
 
 **Author:** Mercy
@@ -52,14 +52,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.mybatis.spring.annotation.MyBatisImportBeanDefinitionRegistrar;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `registerBeanDefinitions` |  |
 
 ## See Also
 
