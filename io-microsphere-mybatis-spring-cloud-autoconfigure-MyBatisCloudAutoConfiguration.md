@@ -28,7 +28,7 @@ public class MyBatisCloudAutoConfiguration
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.10-SNAPSHOT`
+- **Current Project Version:** `0.2.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -49,21 +49,6 @@ This component is tested and compatible with the following Java versions:
 
   // application.properties:
   // microsphere.mybatis.enabled=true
-```
-
-### Method Examples
-
-#### `mybatisFeatures`
-
-```java
-// When @ConditionalOnFeaturesEnabled is satisfied, the "myBatisFeatures" bean is
-  // automatically created and exposed to the Spring Cloud actuator feature endpoint.
-```
-
-```java
-// Accessed via the Spring Cloud actuator features endpoint at /actuator/features.
-  // Each present bean type is reported as a named feature:
-  //   "microsphere.mybatis.SqlSessionFactory" -> SqlSessionFactory.class
 ```
 
 ## Usage
@@ -87,31 +72,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.mybatis.spring.cloud.autoconfigure.MyBatisCloudAutoConfiguration;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `mybatisFeatures` | Inner `Configuration` that registers the `HasFeatures` bean when |
-
-### Method Details
-
-#### `mybatisFeatures`
-
-```java
-public HasFeatures mybatisFeatures(ListableBeanFactory beanFactory)
-```
-
-Inner `Configuration` that registers the `HasFeatures` bean when
-Spring Cloud features reporting is enabled.
-
-### Example Usage
-<pre>`// When @ConditionalOnFeaturesEnabled is satisfied, the "myBatisFeatures" bean is
-  // automatically created and exposed to the Spring Cloud actuator feature endpoint.
-`</pre>
-/
 
 ## See Also
 

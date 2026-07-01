@@ -16,8 +16,8 @@ public class Father implements Serializable
 
 ## Version Information
 
-- **Introduced in:** `0.2.10-SNAPSHOT` (current)
-- **Current Project Version:** `0.2.10-SNAPSHOT`
+- **Introduced in:** `0.2.11-SNAPSHOT` (current)
+- **Current Project Version:** `0.2.11-SNAPSHOT`
 
 ## Version Compatibility
 
