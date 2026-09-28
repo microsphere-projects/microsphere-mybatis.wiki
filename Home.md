@@ -4,7 +4,7 @@ Welcome to the **Microsphere MyBatis** wiki! This documentation is auto-generate
 
 ## Project Information
 
-- **Current Version:** `0.2.15-SNAPSHOT`
+- **Current Version:** `0.2.17-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-mybatis](https://github.com/microsphere-projects/microsphere-mybatis)
